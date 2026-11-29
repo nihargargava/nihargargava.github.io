@@ -560,8 +560,8 @@ pre {
 #TOC {
   display: block;
   margin: 0 0 2.5em;
-  padding: 0;
-  border: 0;
+  padding: 1em 1.25em;
+  border: 1px solid #333;
   background: transparent;
   font-size: 0.95em;
 }
