@@ -555,30 +555,29 @@ pre {
   font-style: normal;
 }
 
-/* Contents: a structured, paper-like navigation panel. */
+/* Contents: ar5iv-inspired hierarchy, with bold section groups and compact
+   nested entries rather than a decorative navigation card. */
 #TOC {
   display: block;
   margin: 0 0 2.5em;
-  padding: 1.25em 1.5em 1.4em;
-  border: 0.6px solid #aaa;
-  border-top: 1.5px solid #333;
-  border-bottom: 1.5px solid #333;
-  background: #faf9f6;
+  padding: 0;
+  border: 0;
+  background: transparent;
   font-size: 0.95em;
 }
 
 #toc-title {
-  margin: 0 0 1em;
-  font-size: 1.15em;
-  font-weight: normal;
-  font-variant-caps: small-caps;
-  letter-spacing: 0.07em;
-  text-align: center;
+  margin: 0 0 0.75em;
+  font-size: 1.25em;
+  font-weight: bold;
+  font-variant-caps: normal;
+  letter-spacing: 0;
+  text-align: left;
 }
 
 #TOC ul {
   margin: 0.3em 0 0;
-  padding-left: 1.4em;
+  padding-left: 1.75em;
   list-style: none;
 }
 
@@ -588,12 +587,25 @@ pre {
 }
 
 #TOC li {
-  margin: 0.3em 0;
+  margin: 0.2em 0;
+}
+
+#TOC > ul > li {
+  margin: 0 0 1.15em;
+}
+
+#TOC > ul > li:last-child {
+  margin-bottom: 0;
+}
+
+#TOC > ul > li > a {
+  display: inline-block;
+  margin-bottom: 0.25em;
+  font-weight: bold;
 }
 
 #TOC a {
-  display: block;
-  padding: 0.2em 0.3em;
+  padding: 0;
   color: inherit;
   text-decoration: none;
 }
@@ -601,7 +613,6 @@ pre {
 #TOC a:hover,
 #TOC a:focus-visible {
   color: #a00;
-  background: #f0eee8;
   text-decoration: underline;
 }
 
