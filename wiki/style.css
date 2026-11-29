@@ -556,6 +556,22 @@ pre {
   font-style: normal;
 }
 
+/* Restore the original framed statement environments. */
+.conjecture,
+.theorem,
+.proposition {
+  margin: 10px;
+  padding: 10px;
+  border: 2px solid #000;
+}
+
+.question,
+.definition {
+  margin: 10px;
+  padding: 10px;
+  border: 1px solid #000;
+}
+
 /* Contents: ar5iv-inspired hierarchy, with bold section groups and compact
    nested entries rather than a decorative navigation card. */
 #TOC {
