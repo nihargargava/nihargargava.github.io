@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <meta name="dcterms.date" content="2025-11-28" />
+  <meta name="dcterms.date" content="2026-11-28" />
   <title>Nalini’s lecture 4</title>
   <style>
     code{white-space: pre-wrap;}
@@ -33,8 +33,8 @@
           margin-left: 2em;
         }  </style>
   <link rel="stylesheet" href="https://nihargargava.com/wiki/style.css" />
-  <script
-  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
   type="text/javascript"></script>
 
 <script type="text/x-mathjax-config">
@@ -93,7 +93,7 @@ class="math inline">\(m_{n}(B(x,1)) \geq v_{0} &gt; 0\)</span> uniformly
 for all <span class="math inline">\(x,n\)</span>. Then for all <span
 class="math inline">\(t &gt; 0\)</span>, we have <span
 class="math display">\[\begin{equation}
-    \frac{1}{m_{n}(X_{n})}\mathop{\mathrm{Tr}}(e^{t \Delta_{X_{n}}})
+\frac{1}{m_{n}(X_{n})}\mathop{\mathrm{Tr}}(e^{t \Delta_{X_{n}}})
 \rightarrow _{n \rightarrow  \infty} \mathbb{E}_{\infty}(e^{t \Delta
 x_{\infty}} ( x,x)),
 \end{equation}\]</span> which is <span
@@ -143,7 +143,8 @@ surface. The limit is described by the picture below</li>
 </ul></li>
 </ul>
 <figure>
-<embed src="images/IMG_20251126-102901.jpg" />
+<img src="images/IMG_20251126-102901.jpg"
+alt="Picture of 3-regular graph model and 7-Samurai theorem" />
 <figcaption aria-hidden="true">Picture of 3-regular graph model and
 7-Samurai theorem</figcaption>
 </figure>
@@ -153,7 +154,7 @@ class="math inline">\(k\)</span> and <span
 class="math inline">\(\Delta_{(k)}\)</span> being the Laplacian on <span
 class="math inline">\(k\)</span>-forms that <span
 class="math display">\[\begin{equation}
-    \frac{1}{\mathop{\mathrm{vol}}(X_{n})} \mathop{\mathrm{Tr}}(e^{t
+\frac{1}{\mathop{\mathrm{vol}}(X_{n})} \mathop{\mathrm{Tr}}(e^{t
 \Delta_{(k)}^{X_{n}}}) \rightarrow_{n \rightarrow  \infty}
 \mathop{\mathrm{Tr}}( e^{t \Delta^{X_{n}}_{(k),L^{2}}}) (0,0).
 \end{equation}\]</span> Here <span
@@ -166,7 +167,7 @@ class="math display">\[\begin{equation}
 \rightarrow  ??
 \end{equation}\]</span></p>
 </div>
-From this, we have
+<p>From this, we have</p>
 <div class="theorem">
 <p><strong>(Elek, Bowen, Albert-Bergeron,Beiringet,
 Gelander)</strong></p>
@@ -192,10 +193,10 @@ class="math display">\[\begin{equation}
 \end{equation}\]</span> Here the multiplicity of <span
 class="math inline">\(\lambda_{0}\)</span> is the number of connected
 components. We then take <span class="math display">\[\begin{equation}
-    \frac{1}{N} \sum_{i=0}^{N-1} f(\lambda_{i}) \rightarrow_{N
+\frac{1}{N} \sum_{i=0}^{N-1} f(\lambda_{i}) \rightarrow_{N
 \rightarrow  + \infty}
-    \langle \delta_{0}, f( A_{t_{d}}) \delta_{0}  \rangle
-_{l^{2}(T_{d})} = \int_{}^{} f(\lambda)\mathop{\mathrm{\,d}}m(\lambda),
+\langle \delta_{0}, f( A_{t_{d}}) \delta_{0}  \rangle _{l^{2}(T_{d})} =
+\int_{}^{} f(\lambda)\mathop{\mathrm{\,d}}m(\lambda),
 \end{equation}\]</span> where <span
 class="math display">\[\begin{equation}
 dm(\lambda) = \frac{(q+1) \sqrt{4 q - \lambda^{2}}}{ 2 \pi ( (q+1)^{2} -
@@ -230,7 +231,8 @@ eigenvalues are controlled by the Euler characteristic <span
 class="math inline">\(f(G) = |E| - |V|+1\)</span>.</li>
 </ul>
 <figure>
-<embed src="images/IMG_20251126-110136.jpg" />
+<img src="images/IMG_20251126-110136.jpg"
+alt="Pictures of topological drawings" />
 <figcaption aria-hidden="true">Pictures of topological
 drawings</figcaption>
 </figure>
@@ -255,8 +257,7 @@ class="math display">\[\begin{equation}
 class="math inline">\(\varphi\)</span> is of bounded support in <span
 class="math inline">\([-L,L]\)</span> and <span
 class="math display">\[\begin{equation}
-    \widehat{\varphi}(s) = \sum_{l \in \mathbb{Z}}^{} \varphi(l) q^{i l
-s}
+\widehat{\varphi}(s) = \sum_{l \in \mathbb{Z}}^{} \varphi(l) q^{i l s}
 \end{equation}\]</span> is the Fourier-transform of period <span
 class="math inline">\(\tfrac{2 \pi }{ \log q}\)</span>. For finitely
 supported <span class="math inline">\(\varphi\)</span>, this is indeed a
@@ -337,7 +338,21 @@ Quantifying this is important in the polynomial method.</p></li>
 </div>
 <p>More next time.</p>
 <hr />
-	<small>	<p class="date">This page was updated on November 28, 2025.<br>
+<section class="diary-comments" aria-labelledby="diary-comments-heading">
+  <h2 id="diary-comments-heading">Comments</h2>
+  <script src="https://utteranc.es/client.js"
+          repo="nihargargava/nihargargava.github.io"
+          issue-term="pathname"
+          theme="github-light"
+          crossorigin="anonymous"
+          async>
+  </script>
+  <noscript>
+    <p>Enable JavaScript to read and add comments through GitHub Issues.</p>
+  </noscript>
+</section>
+<hr />
+	<small>	<p class="date">This page was updated on November 28, 2026.<br>
 		<a href="../index.html">Main Page</a> </p>
       </small>
 </body>

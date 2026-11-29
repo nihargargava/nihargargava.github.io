@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="dcterms.date" content="2026-11-29" />
+  <title>Weil representation for unitary groups</title>
+  <style>
+    code{white-space: pre-wrap;}
+        span.smallcaps{font-variant: small-caps;}
+        span.underline{text-decoration: underline;}
+        div.column{display: inline-block; vertical-align: top; width: 50%;}
+        div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+        ul.task-list{list-style: none;}
+        div.csl-bib-body { }
+        div.csl-entry {
+          clear: both;
+        }
+        .hanging div.csl-entry {
+          margin-left:2em;
+          text-indent:-2em;
+        }
+        div.csl-left-margin {
+          min-width:2em;
+          float:left;
+        }
+        div.csl-right-inline {
+          margin-left:2em;
+          padding-left:1em;
+        }
+        div.csl-indent {
+          margin-left: 2em;
+        }  </style>
+  <link rel="stylesheet" href="https://nihargargava.com/wiki/style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+  type="text/javascript"></script>
+
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  TeX: {extensions: ["AMSmath.js","AMSsymbols.js"]}
+});
+</script>
+
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Weil representation for unitary groups</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<h3 id="toc-title">Contents</h3>
+<ul>
+<li><a href="#bibliography" id="toc-bibliography">References</a></li>
+</ul>
+</nav>
+
+
+
+<p>See <a href="weil_rep.html">weil_rep</a> for a general overview. This
+page is about the Weil representation for unitary groups. But mostly,
+the basic idea is to embed unitary groups into metaplectic groups and
+use their <a href="weil_meta.html">Weil representation</a>.</p>
+<p>Let <span class="math inline">\(E/F\)</span> be a <a
+href="cm.html">CM-pair</a> and let <span class="math inline">\(\epsilon:
+\mathbb{A}_{F}^{\times}/F^{\times} \rightarrow  \mathbb{C}\)</span> be a
+Hecke character of order 2 such that it is trivial on <span
+class="math inline">\(\mathrm{N}(\mathbb{A}_{E}^{\times}) F^{\times}
+\subseteq \mathbb{A}_{F}^{\times}\)</span> (this has index 2 in <span
+class="math inline">\(\mathbb{A}_{F}^{\times}\)</span>).</p>
+<p>Let <span class="math inline">\(Y,Y&#39;\)</span> be Hermitian spaces
+of dimension <span class="math inline">\(n,n&#39;\)</span> over <span
+class="math inline">\(E\)</span>.</p>
+<p>Let <span class="math inline">\(W=Y \otimes_{E} Y&#39;\)</span>. We
+can endow it with a symplectic structure, as mentioned in the page on <a
+href="hermitian.html">Hermitian spaces</a>. This induces a map of
+algebraic <span class="math inline">\(F\)</span>-groups given as <span
+class="math display">\[\begin{equation}
+\mathrm{U}(Y) \times \mathrm{U}(Y&#39;) \hookrightarrow \mathrm{Sp}(W)
+\end{equation}\]</span> But we need to lift this inclusion to the <a
+href="metaplectic.html">metaplectic</a> cover <span
+class="math inline">\(\mathrm{Mp}(W)\)</span> to use the nice <a
+href="weil_meta.html">Weil representation of metaplectic groups</a>.</p>
+<p>Now take two Hecke characters <span class="math inline">\(\chi,
+\chi&#39; : \mathbb{A}_{E}^{\times}/E^{\times}
+\rightarrow  \mathbb{C}\)</span> such that they restrict to <span
+class="math inline">\(\epsilon^{n}\)</span> and <span
+class="math inline">\(\epsilon^{n&#39;}\)</span> on <span
+class="math inline">\(\mathbb{A}_{F}^{\times}\)</span> respectively.
+Kudla showed that for each such <span
+class="math inline">\(\chi&#39;\)</span> there is a homomorphism <span
+class="math inline">\(\iota_{\chi&#39;} : \mathrm{U}(Y)(\mathbb{A}_F)
+\rightarrow \mathrm{Mp}(W)(\mathbb{A}_F)\)</span> lifting the inclusion
+into <span class="math inline">\(\mathrm{Sp}(W)(\mathbb{A}_F)\)</span>,
+and similarly <span class="math inline">\(\iota_{\chi}\)</span> for
+<span class="math inline">\(\mathrm{U}(Y&#39;)\)</span> <span
+class="citation" data-cites="Kudla94">[<a href="#ref-Kudla94"
+role="doc-biblioref">1</a>]</span>, <span class="citation"
+data-cites="HKS96">[<a href="#ref-HKS96"
+role="doc-biblioref">2</a>]</span>.</p>
+<div class="remark">
+<p>Any two such lifts of <span
+class="math inline">\(\mathrm{U}(Y)\)</span> differ by a character of
+<span class="math inline">\(\mathrm{U}(Y)(\mathbb{A}_F)\)</span>, so the
+choice of <span class="math inline">\(\chi&#39;\)</span> only changes
+the Weil representation by a character of <span
+class="math inline">\(\det g\)</span>.</p>
+</div>
+<h1 class="unnumbered" id="bibliography">References</h1>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="1"
+role="list">
+<div id="ref-Kudla94" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">S.
+S. Kudla. Splitting metaplectic covers of dual reductive pairs.
+<em>Israel Journal of Mathematics</em> <strong>87</strong> (1994)
+361–401. https://doi.org/<a
+href="https://doi.org/10.1007/bf02773003">10.1007/bf02773003</a>.</div>
+</div>
+<div id="ref-HKS96" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">M.
+Harris, S. S. Kudla, &amp; W. J. Sweet. Theta dichotomy for unitary
+groups. <em>Journal of the American Mathematical Society</em>
+<strong>9</strong> (1996) 941–1004. https://doi.org/<a
+href="https://doi.org/10.1090/s0894-0347-96-00198-1">10.1090/s0894-0347-96-00198-1</a>.</div>
+</div>
+</div>
+<hr />
+<section class="diary-comments" aria-labelledby="diary-comments-heading">
+  <h2 id="diary-comments-heading">Comments</h2>
+  <script src="https://utteranc.es/client.js"
+          repo="nihargargava/nihargargava.github.io"
+          issue-term="pathname"
+          theme="github-light"
+          crossorigin="anonymous"
+          async>
+  </script>
+  <noscript>
+    <p>Enable JavaScript to read and add comments through GitHub Issues.</p>
+  </noscript>
+</section>
+<hr />
+	<small>	<p class="date">This page was updated on November 29, 2026.<br>
+		<a href="index.html">Main Page</a> </p>
+      </small>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="dcterms.date" content="2026-11-29" />
+  <title>Summarizing the Riemann hypothesis</title>
+  <style>
+    code{white-space: pre-wrap;}
+        span.smallcaps{font-variant: small-caps;}
+        span.underline{text-decoration: underline;}
+        div.column{display: inline-block; vertical-align: top; width: 50%;}
+        div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+        ul.task-list{list-style: none;}
+        div.csl-bib-body { }
+        div.csl-entry {
+          clear: both;
+        }
+        .hanging div.csl-entry {
+          margin-left:2em;
+          text-indent:-2em;
+        }
+        div.csl-left-margin {
+          min-width:2em;
+          float:left;
+        }
+        div.csl-right-inline {
+          margin-left:2em;
+          padding-left:1em;
+        }
+        div.csl-indent {
+          margin-left: 2em;
+        }  </style>
+  <link rel="stylesheet" href="https://nihargargava.com/wiki/style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+  type="text/javascript"></script>
+
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  TeX: {extensions: ["AMSmath.js","AMSsymbols.js"]}
+});
+</script>
+
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Summarizing the Riemann hypothesis</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<h3 id="toc-title">Contents</h3>
+<ul>
+<li><a href="#super-quick-summary-of-the-proof"
+id="toc-super-quick-summary-of-the-proof">Super quick summary of the
+proof</a></li>
+<li><a href="#some-details" id="toc-some-details">Some details</a>
+<ul>
+<li><a href="#hermitian-spaces" id="toc-hermitian-spaces">Hermitian
+spaces</a></li>
+<li><a href="#integral-structure" id="toc-integral-structure">Integral
+structure</a></li>
+<li><a href="#automorphic-forms" id="toc-automorphic-forms">Automorphic
+forms</a></li>
+<li><a href="#weil-representations" id="toc-weil-representations">Weil
+representations</a></li>
+<li><a href="#future-of-the-project"
+id="toc-future-of-the-project">Future of the project</a></li>
+</ul></li>
+</ul>
+</nav>
+
+
+
+<p>I am chasing a personal project to try to understand the recent proof
+of the Riemann hypothesis, up to a level that makes me personally
+satisfied<a href="#fn1" class="footnote-ref" id="fnref1"
+role="doc-noteref"><sup>1</sup></a>. It began with a one page draft and
+since then I am quite engrossed in doing all this writing.</p>
+<p>I feel this proof will likely bring new tools and concepts into
+number theory, so I thought of writing up whatever I could pick up. I am
+especially interested in the use of theta lifts because of being at the
+<a href="../bielefeld_notes.html">summer school in Bielefeld</a>. So
+this is my attempt to try to understand this proof in my way, that is,
+by writing blog posts and wiki articles about all this.</p>
+<p>This particular blog post is meant to be roughly 2 pages. I will
+continue adding more details in the related <a
+href="../index.html">wiki</a> pages. It is totally written with my
+fingers, but I use AI as a learning tool. The way I do that is by
+writing some stuff that I could pick up and asking AI to review with it,
+in particular, to see if matches the local downloads and the lean
+proofs.</p>
+<h1 id="super-quick-summary-of-the-proof">Super quick summary of the
+proof</h1>
+<p>There is a linear map <span class="math inline">\(\theta\colon V \to
+W\)</span> between <span
+class="math inline">\(\mathbb{C}\)</span>-vector spaces. Let <span
+class="math inline">\(G(\theta)\)</span> be the Gram matrix of the
+images under <span class="math inline">\(\theta\)</span> of a basis of
+some lattice in <span class="math inline">\(V\)</span>. This lattice is
+an “integral structure” on <span class="math inline">\(V\)</span> such
+that <span class="math inline">\(\det G(\theta)\)</span> is an algebraic
+integer. Its determinant is the quantity that is estimated, in order to
+bound <span class="math display">\[\sum_{p} a_{p} \log p = \log \lvert
+\mathrm{N}(\det G(\theta)) \rvert .\]</span> Here <span
+class="math inline">\(\mathrm{N}\)</span> is the norm of the algebraic
+integer (taking values in <span
+class="math inline">\(\mathbb{Q}\)</span>) from the appropriate number
+field and <span class="math inline">\(a_{p}\)</span> is the power of
+<span class="math inline">\(p\)</span> dividing <span
+class="math inline">\(\mathrm{N}\det G(\theta)\)</span>. What turns out
+to be sufficient is to prove an estimate of the form <span
+class="math display">\[\begin{equation}
+\log| \mathrm{N}\det G(\theta)| = (H + o(1)) \dim_{\mathbb{C}} V, \text{
+for some explicit } H&gt;0.
+\end{equation}\]</span></p>
+<p>The punchline is Hadamard’s inequality. The image of <span
+class="math inline">\(\theta\)</span> is generated by short vectors, so
+the determinant of the Gram matrix is bounded. These short vectors are
+some automorphic forms, as we hopefully learn more about later.</p>
+<p>The most interesting part is, of course, how to construct <span
+class="math inline">\(\theta\)</span>. We need to create sufficiently
+many different <span class="math inline">\(\theta\)</span> with <span
+class="math inline">\(\mathrm{N}\det G(\theta)\)</span> highly
+composite.</p>
+<div class="example">
+<p>(Chebyshev)</p>
+<p>The main motivation goes back to Chebyshev (even before Riemann!) and
+then later by Erdős.</p>
+<p>We consider the number <span class="math inline">\(\binom{2n}{n} \leq
+4^{n}\)</span>. We observe that the power of <span
+class="math inline">\(p\)</span> in <span
+class="math inline">\(\binom{2n}{n}\)</span> is <span
+class="math display">\[\begin{equation}
+a_{p} = \sum_{k \geq 1}^{} \left( \left\lfloor
+\frac{2n}{p^{k}}\right\rfloor - 2 \left\lfloor
+\frac{n}{p^{k}}\right\rfloor\right).
+\end{equation}\]</span></p>
+<p>This after some yoga gives <span
+class="math display">\[\begin{equation}
+\sum_{p \leq x}^{} \log p \ll x,
+\end{equation}\]</span> by summing up <span class="math inline">\(\log
+\binom{2n}{n} \ll n\)</span> over dyadic intervals. Together with <span
+class="math inline">\(\binom{2n}{n} \geq 4^{n}/(2n+1)\)</span>, which
+gives <span class="math inline">\(\sum_{p \leq x} \log p \gg x\)</span>,
+this is enough to get the prime number theorem up to a constant
+factor.</p>
+<p>The main insight of Stepanov was to use this idea to solve RH for
+function fields (this was after Weil). The new RH proof makes the method
+work for <span class="math inline">\(\mathbb{Z}\)</span> by replacing
+<span class="math inline">\(\binom{2n}{n}\)</span> with <span
+class="math inline">\(|\det G(\theta)|\)</span>.</p>
+</div>
+<p>But what are <span class="math inline">\(V\)</span> and <span
+class="math inline">\(W\)</span>? Spaces of automorphic forms. The
+integral structures is some lattice generated by the <span
+class="math inline">\(\mathbb{Z}\)</span>-span of some automorphic
+forms.</p>
+<p>Let <span class="math inline">\(E\)</span> be the underlying CM
+field, and let <span class="math inline">\(F\)</span> be its maximal
+totally real subfield. There are <span
+class="math inline">\(E\)</span>-vector spaces <span
+class="math inline">\(Y_{0}, Y_{1}, \dots, Y_{m}\)</span>, each with a
+<a href="../hermitian.html">Hermitian</a> form. Such a form may or may
+not be definite at a real place of <span
+class="math inline">\(F\)</span>. For <span
+class="math inline">\(Y_{0}\)</span> it is indefinite at every real
+place of <span class="math inline">\(F\)</span>. For <span
+class="math inline">\(Y_{m}\)</span> it is definite at every real place
+of <span class="math inline">\(F\)</span>. We have <span
+class="math inline">\(\operatorname{rank}_{E} Y_{j} = r +
+jt\)</span>.</p>
+<p>We consider the unitary groups <span
+class="math inline">\(U(Y_{j})\)</span>, which are algebraic groups over
+<span class="math inline">\(F\)</span>. Write <span
+class="math inline">\(\mathbb{A}\)</span> for the ring of adeles of
+<span class="math inline">\(F\)</span>. The spaces <span
+class="math inline">\(V\)</span> and <span
+class="math inline">\(W\)</span> are spaces of vector-valued automorphic
+forms on <span class="math inline">\(U(Y_{0})\)</span> and <span
+class="math inline">\(U(Y_{m})\)</span> respectively. So their elements
+are vector-valued functions on <span
+class="math inline">\(U(Y_{0})(\mathbb{A})\)</span> and <span
+class="math inline">\(U(Y_{m})(\mathbb{A})\)</span> respectively.</p>
+<p>The map <span class="math inline">\(\theta\)</span> is the composite
+<span class="math inline">\(\theta = \theta_{m-1} \circ \theta_{m-2}
+\circ \dots \circ \theta_{0}\)</span> of maps <span
+class="math inline">\(\theta_{i}\colon V_{i} \to V_{i+1}\)</span>. Here
+<span class="math inline">\(V_{i}\)</span> is a space of vector-valued
+automorphic forms on <span class="math inline">\(U(Y_{i})\)</span>, with
+<span class="math inline">\(V \subseteq V_{0}\)</span> a special
+subspace (“good forms of principal level”) and <span
+class="math inline">\(V_{m} = W\)</span>.</p>
+<p>Each <span class="math inline">\(\theta_{i}\)</span> is a theta lift.
+Let’s quickly describe that below. Recall <span
+class="math inline">\(E/F\)</span> is a CM-extension and <span
+class="math inline">\(Y_{i}\)</span> are some finite-dimensional
+Hermitian spaces.</p>
+<p>For <span class="math inline">\(y \in V_{i}\)</span> and <span
+class="math inline">\(h \in U(Y_{i+1})(\mathbb{A})\)</span> it is
+defined by <span class="math display">\[\theta_{i}(y)(h) =
+\int_{U(Y_{i})(F) \backslash U(Y_{i})(\mathbb{A})}
+\vartheta\bigl(\omega_{i}(g,h)\,\Phi_{i}\bigr)\, y(g) \,\mathrm{d}g
+.\]</span></p>
+<p>Here <span class="math inline">\(\omega_{i}\)</span> is the <a
+href="../weil_unit.html">Weil</a> representation of <span
+class="math inline">\(U(Y_{i})(\mathbb{A}) \times
+U(Y_{i+1})(\mathbb{A})\)</span> on the Schwartz-Bruhat functions on
+<span class="math inline">\(L_{i}(\mathbb{A})\)</span>, where <span
+class="math inline">\(L_{i}\)</span> is some <a
+href="../symplectic.html">maximal isotropic</a> subspace of <span
+class="math inline">\(Y_{i+1}\otimes_{E} Y_{i}\)</span> when endowed
+with a symplectic structure (see <a href="../hermitian.html">here</a>).
+The test function <span class="math inline">\(\Phi_{i}\)</span> is a
+fixed such function. The symbol <span
+class="math inline">\(\vartheta\)</span> is the theta functional <span
+class="math inline">\(\vartheta(\Phi) = \sum_{\lambda \in L_{i}(F)}
+\Phi(\lambda)\)</span>.</p>
+<p>Why do these iterated theta integrals manage to capture the
+distribution of primes is the real mystery. It’s for humans to figure
+out.</p>
+<h1 id="some-details">Some details</h1>
+<p>Here is some more detail of the terms used above.</p>
+<h2 id="hermitian-spaces">Hermitian spaces</h2>
+<p>All the spaces <span class="math inline">\(Y_{i}\)</span> are
+Hermitian vectors spaces with respect to the CM-extensions <span
+class="math inline">\(E/F\)</span>. That means, for the non-trivial
+<span class="math inline">\(\overline{( \cdot )} \in
+\mathrm{Gal}(E/F)\)</span>, one has <span
+class="math display">\[\begin{equation}
+\langle x,y\rangle = \overline{\langle y,x\rangle}, \quad x,y \in Y_{i}.
+\end{equation}\]</span></p>
+<p>What seems to be very relevant for this proof is the following
+construction. Given two <a href="../hermitian.html">Hermitian</a> spaces
+<span class="math inline">\(X,Y\)</span>, we can create a <a
+href="../symplectic.html">symplectic</a> <span
+class="math inline">\(F\)</span>-space via <span class="math inline">\(X
+\otimes_{E} Y\)</span> given by <span
+class="math display">\[\begin{equation}
+  \langle\!\langle x_1\otimes y_1,x_2\otimes
+y_2\rangle\!\rangle=\operatorname{Tr}_{E/F}\bigl(\delta \cdot \langle
+x_1,x_2\rangle_X \langle y_1,y_2\rangle_Y\bigr).
+\end{equation}\]</span> Here, <span class="math inline">\(\delta\in
+E\)</span> is a fixed element such that <span
+class="math inline">\(\overline{\delta} = - \delta\)</span>. In the
+proof, <span class="math inline">\(E\)</span> contains <span
+class="math inline">\(\mathbb{Q}(\sqrt{-d})\)</span> and <span
+class="math inline">\(\delta = \sqrt{-d}\)</span>.</p>
+<h2 id="integral-structure">Integral structure</h2>
+<p>The special lattice of <span class="math inline">\(V\)</span> is very
+important for the proof. This is where a lot of “special points” theory
+is used.</p>
+<p>On <span class="math inline">\(W\)</span>, the forms on the definite
+group <span class="math inline">\(U(Y_m)\)</span> are functions on a
+finite set of lattice classes, and the integral structure is the lattice
+of forms whose values have integral coordinates at every class. On <span
+class="math inline">\(V\)</span> there is no evident integral structure,
+so a form <span class="math inline">\(y \in V\)</span> is called
+integral if all its lifts <span
+class="math inline">\(\theta_\xi(y)\)</span> to <span
+class="math inline">\(W\)</span> are integral, for every twist <span
+class="math inline">\(\xi\)</span> by a Hecke character. Proving that
+these lifts are integral, and divisible by many primes, is where the
+theory of complex multiplication (“special points”) enters.</p>
+<h2 id="automorphic-forms">Automorphic forms</h2>
+<p>What is <span class="math inline">\(V_{i}\)</span>? It is the space
+of automorphic forms on <span class="math inline">\(U(Y_{i})\)</span>.
+Let’s write down the definition of what this is. This is the definition
+used in the Lean dump. It’s a technical definition, that I will clean up
+in a few days.</p>
+<div class="definition">
+<p>Fix a discrete series representation <span
+class="math inline">\(\pi_\lambda\)</span> of <span
+class="math inline">\(U(Y_i)(F \otimes \mathbb{R})\)</span>. An
+automorphic form of type <span class="math inline">\(\lambda\)</span> on
+<span class="math inline">\(U(Y_i)\)</span> is</p>
+<ol type="1">
+<li>a bounded continuous function <span class="math inline">\(f :
+U(Y_i)(\mathbb{A}) \rightarrow \mathbb{C}\)</span>,</li>
+<li>left invariant under <span class="math inline">\(U(Y_i)(F)\)</span>
+and right invariant under an open compact subgroup of <span
+class="math inline">\(U(Y_i)(\mathbb{A}_f)\)</span>,</li>
+<li>such that <span class="math inline">\(\int_{U(Y_i)(F \otimes
+\mathbb{R})} d_\lambda\, \overline{c_\lambda(x)}\, f(gx)\, dx =
+f(g)\)</span> for all <span class="math inline">\(g\)</span>.</li>
+</ol>
+<p>Here <span class="math inline">\(d_\lambda\)</span> is the “formal
+degree” of <span class="math inline">\(\pi_\lambda\)</span> and <span
+class="math inline">\(c_\lambda\)</span> is the matrix coefficient of a
+unit vector.</p>
+</div>
+<h2 id="weil-representations">Weil representations</h2>
+<p>I have now <a href="../weil_rep.html">this entire page</a> to talk
+about it.</p>
+<h2 id="future-of-the-project">Future of the project</h2>
+<p>I will continue to build more details into various parts in my <a
+href="../index.html">wiki</a>. Keep an eye on <a
+href="../rh_proof.html">this page</a></p>
+<section id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>I recently contributed an <a
+href="2026-11-22.html">opinion article</a> about how opaque the proof
+is.<a href="#fnref1" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+<section class="diary-comments" aria-labelledby="diary-comments-heading">
+  <h2 id="diary-comments-heading">Comments</h2>
+  <script src="https://utteranc.es/client.js"
+          repo="nihargargava/nihargargava.github.io"
+          issue-term="pathname"
+          theme="github-light"
+          crossorigin="anonymous"
+          async>
+  </script>
+  <noscript>
+    <p>Enable JavaScript to read and add comments through GitHub Issues.</p>
+  </noscript>
+</section>
+<hr />
+	<small>	<p class="date">This page was updated on November 29, 2026.<br>
+		<a href="../index.html">Main Page</a> </p>
+      </small>
+</body>
+</html>

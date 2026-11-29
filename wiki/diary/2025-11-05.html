@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <meta name="dcterms.date" content="2025-11-28" />
+  <meta name="dcterms.date" content="2026-11-28" />
   <title>Nalini’s Lecture 1</title>
   <style>
     code{white-space: pre-wrap;}
@@ -33,8 +33,8 @@
           margin-left: 2em;
         }  </style>
   <link rel="stylesheet" href="https://nihargargava.com/wiki/style.css" />
-  <script
-  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
   type="text/javascript"></script>
 
 <script type="text/x-mathjax-config">
@@ -159,7 +159,8 @@ is a closed subset of <span class="math inline">\(\mathbb{R}\)</span>.
 As <span class="math inline">\(t \rightarrow  t_{0}\)</span>, we
 define</p>
 <ol type="1">
-<li>Hausdorff distance:
+<li>Hausdorff distance:</li>
+</ol>
 <div class="definition">
 <p><span class="math inline">\(d_{H}(F_{t},F_{t_{0}})
 \rightarrow  0\)</span> if <span class="math display">\[\begin{align}
@@ -168,10 +169,10 @@ U_{\varepsilon}(F_{t_{0}})  \\
 &amp; \quad F_{t_{0}}  \subseteq U_{\varepsilon}(F_{t}),
 \end{align}\]</span> such that <span class="math inline">\(t\)</span> is
 close enough to <span class="math inline">\(t_{0}\)</span>.</p>
-</div></li>
-<li>Convergence in the sense of Victoris
-<div class="definition">
-<p><span class="math display">\[\begin{equation}
+</div>
+<ol start="2" type="1">
+<li>Convergence in the sense of Victoris \begin{definition} <span
+class="math display">\[\begin{equation}
 F_{t} \rightarrow  F_{t_{0}}
 \end{equation}\]</span> if <span class="math display">\[\begin{align}
 &amp; \text{ for each } K \subseteq R \text{ closed such that  } K \cap
@@ -182,12 +183,15 @@ close to } t_{0} \\
 } \mathcal{O} \cap F_{t_{0}} \neq \phi \\
 &amp; \text{ then } \mathcal{O} \cap F_{t} \neq \phi \text{ for each } t
 \text{ close to } t_{0}
-\end{align}\]</span></p>
-</div></li>
+\end{align}\]</span></li>
+</ol>
+<p>:::</p>
+<ol start="3" type="1">
 <li>Convergence in Fell topology: Identical to Vietoris but with <span
 class="math inline">\(K\)</span> compact. In the given examples, we have
 a convergnce in the Fell topology but not in the sense of Vietoris.</li>
-<li>“Convergence with respect to spectral edges”
+<li>“Convergence with respect to spectral edges”</li>
+</ol>
 <div class="definition">
 <p>A spectral gap of <span class="math inline">\({F}_{t}\)</span> is the
 connected component of <span class="math inline">\(F_{t}^{c}\)</span>.
@@ -201,7 +205,7 @@ then as <span class="math inline">\(t \rightarrow  t_{0}\)</span> we
 have <span class="math display">\[\begin{align}
 \text{ CV of spectral edges } &#39;&#39; &amp;  \Leftrightarrow
 \text{ CV of Vietoris } \\
-  &amp;  
+&amp;  
 \Leftrightarrow  
 \|P(A_{t})\| \rightarrow  \|P(A_{t_{0}})\| \text{  as  }t
 \rightarrow  t_{0} \forall \text{ polynomial }P, \deg(P) \leq 2.
@@ -215,8 +219,7 @@ bounded, <span class="math display">\[\begin{equation}
 \text{ for all } $z \in \mathbb{C} \setminus \mathbb{R}
 \|(z-A_{t})^{-1}\| \rightarrow  \|(z-A_{t_{0}})^{-1}\|.
 \end{equation}\]</span></p>
-</div></li>
-</ol>
+</div>
 <div class="remark">
 <p>The <span class="math inline">\(A_{t}\)</span> live on the different
 spaces <span class="math inline">\(\mathcal{H}_{t}\)</span>.</p>
@@ -231,7 +234,7 @@ each edge. Choice of conditions are taken on the limits of the vertices.
 We have Kirchoff conditions. <span class="math inline">\(f\)</span> is
 continuous on vertices. We define <span
 class="math display">\[\begin{equation}
-    \mathcal{E}(f,g) = \sum_{e}^{} \int_{}^{} f&#39;
+\mathcal{E}(f,g) = \sum_{e}^{} \int_{}^{} f&#39;
 g&#39;\mathop{\mathrm{\,d}}x,
 \end{equation}\]</span> where <span class="math inline">\(f,g \in
 H^{1}\)</span> on each edge and continues to the vertices.</p>
@@ -242,14 +245,14 @@ neighbourhood <span class="math inline">\(\varepsilon \subseteq
 \mathbb{R}^{n}\)</span>, <span
 class="math inline">\(\Delta_{\varepsilon}\)</span> = Neumann’s
 Laplacian.</p>
-We have
+<p>We have</p>
 <div class="theorem">
 <p>As <span class="math inline">\(\varepsilon \rightarrow 0\)</span>,
 <span class="math inline">\(\lambda_{k}^{(\varepsilon)}
 \rightarrow  \lambda_{k}\)</span>. Moreover, we have convergence in norm
 of resolvents.</p>
 </div>
-Here, as before we have
+<p>Here, as before we have</p>
 <div class="definition">
 <p><span class="math inline">\(A_{\varepsilon}, A_{0}\)</span><br />
 are operators on the same Hilbert space <span
@@ -275,7 +278,7 @@ on <span class="math inline">\(\mathcal{H}_{\varepsilon}\)</span>, take
 <span class="math inline">\(A_{0}\)</span> on <span
 class="math inline">\(H_{0}\)</span>. We have <span
 class="math display">\[\begin{equation}
-    A_{\varepsilon} \xrightarrow{\text{ generalized resolvent }} A_{0}
+A_{\varepsilon} \xrightarrow{\text{ generalized resolvent }} A_{0}
 \end{equation}\]</span> if there exists a Hilbert space <span
 class="math inline">\(\mathcal{H}\)</span> and injections <span
 class="math inline">\(i_{\varepsilon} : \mathcal{H}_{\varepsilon}
@@ -284,9 +287,9 @@ class="math inline">\(i_{\varepsilon} : \mathcal{H}_{\varepsilon}
 class="math inline">\(i_{\varepsilon}^{*} i_{\varepsilon} = I\)</span>
 and <span class="math inline">\(i_{0}^{*} i_{0} = I\)</span> with <span
 class="math display">\[\begin{equation}
-    \| i_{\varepsilon} ( z- A_{\varepsilon})^{-1} i_{\varepsilon}^{*}
-    -
-    i_{0} ( z- A_{0})^{-1} i_{0}^{*}  \|_{\mathcal{B}(\mathcal{H})}
+\| i_{\varepsilon} ( z- A_{\varepsilon})^{-1} i_{\varepsilon}^{*}
+-
+i_{0} ( z- A_{0})^{-1} i_{0}^{*}  \|_{\mathcal{B}(\mathcal{H})}
 \xrightarrow[]{{\varepsilon \rightarrow  0}}  0.
 \end{equation}\]</span></p>
 <p>Ex 4) Gromov-Hausdorff convergence. One defines <span
@@ -311,8 +314,8 @@ isometric injection }
 <p>That is, <span class="math display">\[\begin{equation}
 i_{n \sharp} m_{n} \rightarrow  i_{\infty \sharp}  m_{\infty}
 \end{equation}\]</span> <span class="math display">\[\begin{equation}
-    \int_{}^{} \varphi \circ i_{n}\mathop{\mathrm{\,d}}m_{n} \rightarrow
-    \int_{}^{} \varphi \circ i_{\infty}\mathop{\mathrm{\,d}}m_{\infty}
+\int_{}^{} \varphi \circ i_{n}\mathop{\mathrm{\,d}}m_{n} \rightarrow
+\int_{}^{} \varphi \circ i_{\infty}\mathop{\mathrm{\,d}}m_{\infty}
 \end{equation}\]</span> for all <span
 class="math inline">\(\varphi\)</span> that are continuous and have
 bounded support.</p>
@@ -357,19 +360,19 @@ is the synthetic curvature. This is given by Sturm/Lott-Villani. This is
 “Riemannian”.</li>
 </ul>
 <div class="theorem">
-<pre><code>(Cheeger-Colding 2000)</code></pre>
+<p>(Cheeger-Colding 2000)</p>
 <p>We suppose that <span class="math inline">\(X_{n}\)</span> is
 compact. Then, the limit <span class="math inline">\(X_{\infty}\)</span>
 is compact and <span class="math display">\[\begin{equation}
-    \lambda_{k}^{n} \rightarrow_{n
+\lambda_{k}^{n} \rightarrow_{n
 \rightarrow  \infty}   \lambda_{k}^{\infty}
 \end{equation}\]</span></p>
 </div>
 <div class="theorem">
-<pre><code>(Gigli-Mondino-Savaré)</code></pre>
+<p>(Gigli-Mondino-Savaré)</p>
 <ul>
 <li><span class="math display">\[\begin{equation}
-  \varepsilon_{n} \rightarrow  \varepsilon_{\infty} \text{
+\varepsilon_{n} \rightarrow  \varepsilon_{\infty} \text{
 $\Gamma$-convergence },
 \end{equation}\]</span> if <span class="math inline">\(f_{n} \in
 L^{2}(m_{n}) \rightarrow f \in L^{2}(m_{\infty})\)</span> then <span
@@ -383,7 +386,21 @@ class="math inline">\(\varepsilon_{\infty}(f,f) = \lim
 </ul>
 </div>
 <hr />
-	<small>	<p class="date">This page was updated on November 28, 2025.<br>
+<section class="diary-comments" aria-labelledby="diary-comments-heading">
+  <h2 id="diary-comments-heading">Comments</h2>
+  <script src="https://utteranc.es/client.js"
+          repo="nihargargava/nihargargava.github.io"
+          issue-term="pathname"
+          theme="github-light"
+          crossorigin="anonymous"
+          async>
+  </script>
+  <noscript>
+    <p>Enable JavaScript to read and add comments through GitHub Issues.</p>
+  </noscript>
+</section>
+<hr />
+	<small>	<p class="date">This page was updated on November 28, 2026.<br>
 		<a href="../index.html">Main Page</a> </p>
       </small>
 </body>

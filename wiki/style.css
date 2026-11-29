@@ -68,7 +68,7 @@ body {
 	margin: 2em auto;
 }
 
-h1:first-of-type  {
+#title-block-header h1.title  {
 	text-align: center;
 	display: block;
 } 
@@ -424,4 +424,328 @@ details.checksum > code {
   .diary-index .diary-date {
     text-align: left;
   }
+}
+
+/* LaTeX article typography ------------------------------------------------ */
+
+body {
+  max-width: 68ch;
+  margin: 3em auto;
+  color: #111;
+  font-size: 13pt;
+  line-height: 1.55;
+  counter-reset: figure;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+/* LaTeX separates paragraphs by indentation rather than vertical gaps.
+   Headings and intervening blocks naturally suppress the p + p selector. */
+p {
+  margin: 0;
+}
+
+p + p {
+  text-indent: 1.5em;
+}
+
+li > p + p,
+.csl-entry p + p,
+figcaption p + p,
+.date + p {
+  text-indent: 0;
+}
+
+pre {
+  overflow-x: auto;
+  line-height: 1.4;
+}
+
+/* AMS theorem styles: italic statements, upright structural environments,
+   and no boxes. Labels share the first line when Pandoc emits a paragraph. */
+.conjecture,
+.theorem,
+.proposition,
+.lemma,
+.corollary,
+.remark,
+.exercise,
+.example,
+.question,
+.proof,
+.definition {
+  display: block;
+  margin: 1.25em 0;
+  padding: 0;
+  border: 0;
+}
+
+.conjecture,
+.theorem,
+.proposition,
+.lemma,
+.corollary {
+  font-style: italic;
+}
+
+.remark,
+.exercise,
+.example,
+.question,
+.proof,
+.definition {
+  font-style: normal;
+}
+
+.conjecture::before,
+.theorem::before,
+.proposition::before,
+.lemma::before,
+.corollary::before,
+.remark::before,
+.exercise::before,
+.example::before,
+.question::before,
+.proof::before,
+.definition::before {
+  margin-right: 0.35em;
+  font-weight: bold;
+  font-style: normal;
+}
+
+.conjecture::before   { content: "Conjecture."; }
+.theorem::before      { content: "Theorem."; }
+.proposition::before  { content: "Proposition."; }
+.lemma::before        { content: "Lemma."; }
+.corollary::before    { content: "Corollary."; }
+.remark::before       { content: "Remark."; }
+.exercise::before     { content: "Exercise."; }
+.example::before      { content: "Example."; }
+.question::before     { content: "Question."; }
+.proof::before        { content: "Proof."; }
+.definition::before   { content: "Definition."; }
+
+.remark::before,
+.proof::before {
+  font-weight: normal;
+  font-style: italic;
+}
+
+.conjecture > p:first-child,
+.theorem > p:first-child,
+.proposition > p:first-child,
+.lemma > p:first-child,
+.corollary > p:first-child,
+.remark > p:first-child,
+.exercise > p:first-child,
+.example > p:first-child,
+.question > p:first-child,
+.proof > p:first-child,
+.definition > p:first-child {
+  display: inline;
+}
+
+.proof::after {
+  content: "\25A1";
+  float: right;
+  margin-left: 0.5em;
+  font-style: normal;
+}
+
+/* Contents: a quiet article front-matter section instead of a boxed widget. */
+#TOC {
+  display: block;
+  margin: 0 0 2.5em;
+  padding: 0 0 1.25em;
+  border: 0;
+  border-bottom: 0.6px solid #777;
+  font-size: 0.95em;
+}
+
+#toc-title {
+  margin: 0 0 0.65em;
+  font-size: 1.1em;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.025em;
+}
+
+#TOC ul {
+  margin: 0.15em 0;
+  padding-left: 1.25em;
+  list-style: none;
+}
+
+#TOC > ul {
+  padding-left: 0;
+}
+
+#TOC li {
+  margin: 0.2em 0;
+}
+
+#TOC a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#TOC a:hover,
+#TOC a:focus-visible {
+  color: #a00;
+  text-decoration: underline;
+}
+
+/* Figures and captions follow the sparse style of LaTeX floats. */
+figure,
+img,
+figure img {
+  max-width: 100%;
+  height: auto;
+}
+
+figure {
+  margin: 1.75em auto;
+  counter-increment: figure;
+}
+
+figure figcaption {
+  display: block;
+  margin: 0.6em auto 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 0.9em;
+  line-height: 1.35;
+  text-align: center;
+}
+
+figure figcaption::before {
+  content: "Figure " counter(figure) ": ";
+  font-weight: bold;
+}
+
+/* Booktabs: heavy top and bottom rules, one light header rule, no grid. */
+table {
+  max-width: 100%;
+  margin: 1.5em auto;
+  border: 0;
+  border-top: 1.5px solid #111;
+  border-bottom: 1.5px solid #111;
+  border-collapse: collapse;
+  border-spacing: 0;
+  line-height: 1.4;
+}
+
+th,
+td {
+  padding: 0.4em 0.7em;
+  border: 0;
+  vertical-align: top;
+}
+
+thead {
+  border-bottom: 0.75px solid #111;
+}
+
+th {
+  font-weight: bold;
+}
+
+table > caption {
+  caption-side: bottom;
+  padding-top: 0.6em;
+  font-size: 0.9em;
+  line-height: 1.35;
+  text-align: left;
+}
+
+/* Justification needs enough measure to avoid rivers on narrow screens. */
+@media (max-width: 43.75em) {
+  body {
+    margin: 1.5em auto;
+    padding: 0 1em;
+    line-height: 1.5;
+    text-align: left;
+    -moz-hyphens: none;
+    -webkit-hyphens: none;
+    hyphens: none;
+  }
+
+  th,
+  td {
+    padding: 0.35em 0.45em;
+  }
+}
+
+@media print {
+  @page {
+    margin: 2.5cm;
+  }
+
+  body {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    color: #000;
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+
+  a,
+  a:visited,
+  #TOC a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    break-after: avoid;
+  }
+
+  figure,
+  table,
+  blockquote,
+  pre {
+    break-inside: avoid;
+  }
+
+  .diary-comments,
+  .utterances {
+    display: none;
+  }
+}
+
+/* Comments are a quiet continuation of the article, not another boxed panel.
+   The :has() selectors also clean up already-exported comment fragments. */
+hr:has(+ .diary-comments) {
+  display: none;
+}
+
+.diary-comments {
+  margin-top: 3em;
+  padding-top: 0.75em;
+  border-top: 0.6px solid #999;
+}
+
+.diary-comments > h2 {
+  margin: 0 0 1em;
+  font-size: 1.1em;
+  font-weight: normal;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.04em;
+}
+
+.diary-comments .utterances {
+  max-width: 100%;
+}
+
+body:has(.diary-comments) > hr:has(+ small) {
+  display: none;
+}
+
+body:has(.diary-comments) > small:last-child {
+  display: block;
+  margin-top: 2em;
 }

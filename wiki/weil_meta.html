@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="dcterms.date" content="2026-11-29" />
+  <title>Weil representation of the metaplectic group</title>
+  <style>
+    code{white-space: pre-wrap;}
+        span.smallcaps{font-variant: small-caps;}
+        span.underline{text-decoration: underline;}
+        div.column{display: inline-block; vertical-align: top; width: 50%;}
+        div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+        ul.task-list{list-style: none;}
+        div.csl-bib-body { }
+        div.csl-entry {
+          clear: both;
+        }
+        .hanging div.csl-entry {
+          margin-left:2em;
+          text-indent:-2em;
+        }
+        div.csl-left-margin {
+          min-width:2em;
+          float:left;
+        }
+        div.csl-right-inline {
+          margin-left:2em;
+          padding-left:1em;
+        }
+        div.csl-indent {
+          margin-left: 2em;
+        }  </style>
+  <link rel="stylesheet" href="https://nihargargava.com/wiki/style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+  type="text/javascript"></script>
+
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  TeX: {extensions: ["AMSmath.js","AMSsymbols.js"]}
+});
+</script>
+
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Weil representation of the metaplectic group</h1>
+</header>
+
+
+
+<p>Let <span class="math inline">\(W\)</span> be a symplectic space over
+<span class="math inline">\(F\)</span>, and let <span
+class="math inline">\(\mathrm{Sp}(W)\)</span> to be the algebraic <span
+class="math inline">\(F\)</span>-group of automorphisms of <span
+class="math inline">\(W\)</span> that preserve the symplectic form on
+<span class="math inline">\(W\)</span>.</p>
+<p>A metaplectic group <span
+class="math inline">\(\mathrm{Mp}(W)\)</span> is some kind of “covering
+group” of <span class="math inline">\(\mathrm{Sp}(W)\)</span>. It is not
+an algebraic group. It’s reason of existence is only to define the Weil
+representation correctly without worrying about “twists”.</p>
+<p>To define the metaplectic group, we have to look at every place <span
+class="math inline">\(v\)</span> of <span
+class="math inline">\(F\)</span>. We assume that <span
+class="math inline">\(F\)</span> is totally real, so that <span
+class="math inline">\(F_{v} \neq \mathbb{C}\)</span> for any <span
+class="math inline">\(v\)</span>.</p>
+<p>Given a local completion <span class="math inline">\(F_{v}\)</span>
+of <span class="math inline">\(F\)</span> and an additive character
+<span class="math inline">\(\psi_{v} : F_{v}
+\rightarrow  \mathbb{C}\)</span>, we first write <span
+class="math inline">\(W = X \oplus X^{*}\)</span> for a maximally
+isotropic subspace <span class="math inline">\(X\)</span> of <span
+class="math inline">\(W\)</span>. Let us define the unique weil
+representation of <span
+class="math inline">\(\mathrm{Mp}(W)(F_{v})\)</span> on the space <span
+class="math inline">\(L^{2}(X_{v})\)</span> of functions on <span
+class="math inline">\(X_{v} = X \otimes_{F} F_{v}\)</span> with
+character <span class="math inline">\(\psi_{v}\)</span>.</p>
+<p>Denote the Heisenberg group to be <span class="math inline">\(H(W_v)
+= W_v \times F_v\)</span> with <span
+class="math display">\[\begin{equation}
+(w,t)(w&#39;,t&#39;) = \bigl(w+w&#39;,\ t+t&#39;+\tfrac{1}{2}\langle
+w,w&#39; \rangle\bigr).
+\end{equation}\]</span> By the Stone–von Neumann theorem, <span
+class="math inline">\(H(W_v)\)</span> has a unique irreducible unitary
+representation <span class="math inline">\(\rho_{\psi_v}\)</span> on
+which <span class="math inline">\((0,t)\)</span> acts by <span
+class="math inline">\(\psi_v(t)\)</span>.</p>
+<p>Choose <a href="symplectic.html">maximal isotropic subspaces</a> with
+<span class="math inline">\(W = X \oplus X^{*}\)</span>. Then <span
+class="math inline">\(\rho_{\psi_v}\)</span> is realised on <span
+class="math inline">\(L^{2}(X_v)\)</span>, <span
+class="math inline">\(X_v = X \otimes_F F_v\)</span>, by <span
+class="math display">\[\begin{equation}
+\rho_{\psi_v}(x,0)\cdot f(y) = f(y+x), \text{ and }
+\rho_{\psi_v}(x^{*},0)f(y) = \psi_v(\langle y,x^{*} \rangle) f(y).
+\end{equation}\]</span></p>
+<p>We are now ready to define the <a
+href="weil_meta.html">metaplectic</a> group</p>
+<div class="definition">
+<p>The metaplectic group is <span
+class="math display">\[\begin{equation}
+\mathrm{Mp}(W_v) = \{ (g, M) \in \mathrm{Sp}(W_v) \times
+\mathrm{U}(L^{2}(X_v)),\ M \rho_{\psi_v}(h) M^{-1} = \rho_{\psi_v}(g
+\cdot h) \text{ for all } h \in H(W_v) \},
+\end{equation}\]</span> where <span class="math inline">\(g \cdot (w,t)
+= (gw,t)\)</span>.</p>
+</div>
+<p>The Weil representation of <span
+class="math inline">\(\mathrm{Mp}(W_v)\)</span> acting on <span
+class="math inline">\(L^{2}(X_v)\)</span> is denoted as <span
+class="math inline">\(\omega_{\psi_v}(g,M) = M\)</span>. Globally, <span
+class="math inline">\(\mathrm{Mp}(W)(\mathbb{A}_F)\)</span> is the
+restricted product of the <span
+class="math inline">\(\mathrm{Mp}(W_v)\)</span> with their circles
+identified. Its Weil representation acts on <span
+class="math inline">\(\mathcal{S}(X(\mathbb{A}_F))\)</span>, and the
+extension splits over <span
+class="math inline">\(\mathrm{Sp}(W)(F)\)</span>.</p>
+<hr />
+<section class="diary-comments" aria-labelledby="diary-comments-heading">
+  <h2 id="diary-comments-heading">Comments</h2>
+  <script src="https://utteranc.es/client.js"
+          repo="nihargargava/nihargargava.github.io"
+          issue-term="pathname"
+          theme="github-light"
+          crossorigin="anonymous"
+          async>
+  </script>
+  <noscript>
+    <p>Enable JavaScript to read and add comments through GitHub Issues.</p>
+  </noscript>
+</section>
+<hr />
+	<small>	<p class="date">This page was updated on November 29, 2026.<br>
+		<a href="index.html">Main Page</a> </p>
+      </small>
+</body>
+</html>
