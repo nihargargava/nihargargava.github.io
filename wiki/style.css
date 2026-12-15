@@ -39,6 +39,11 @@ MIT-License
 
 /* Page Layout */
 
+/* Follow the browser's light/dark preference; see the dark-mode overrides below. */
+:root {
+  color-scheme: light dark;
+}
+
 body {
   background-color: white;
   font-size: 13pt;
@@ -784,4 +789,24 @@ body:has(.diary-comments) > hr:has(+ small) {
 body:has(.diary-comments) > small:last-child {
   display: block;
   margin-top: 2em;
+}
+
+/* Night reading in Firefox and other browsers with dark scheme support. */
+@media (prefers-color-scheme: dark) {
+  html {
+    background-color: #161b22;
+  }
+
+  body {
+    background-color: #161b22;
+    color: #e6edf3;
+  }
+
+  a, a:visited {
+    color: #ff7b72;
+  }
+
+  img {
+    opacity: .9;
+  }
 }
