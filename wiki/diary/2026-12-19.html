@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="dcterms.date" content="2026-12-19" />
+  <title>About the new lower bound on sphere packings</title>
+  <style>
+    code{white-space: pre-wrap;}
+        span.smallcaps{font-variant: small-caps;}
+        span.underline{text-decoration: underline;}
+        div.column{display: inline-block; vertical-align: top; width: 50%;}
+        div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+        ul.task-list{list-style: none;}
+        div.csl-bib-body { }
+        div.csl-entry {
+          clear: both;
+        }
+        .hanging div.csl-entry {
+          margin-left:2em;
+          text-indent:-2em;
+        }
+        div.csl-left-margin {
+          min-width:2em;
+          float:left;
+        }
+        div.csl-right-inline {
+          margin-left:2em;
+          padding-left:1em;
+        }
+        div.csl-indent {
+          margin-left: 2em;
+        }  </style>
+  <link rel="stylesheet" href="https://nihargargava.com/wiki/style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+  type="text/javascript"></script>
+
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  TeX: {extensions: ["AMSmath.js","AMSsymbols.js"]}
+});
+</script>
+
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">About the new lower bound on sphere packings</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<h3 id="toc-title">Contents</h3>
+<ul>
+<li><a href="#introduction" id="toc-introduction">Introduction</a></li>
+<li><a href="#back-to-basics-siegel" id="toc-back-to-basics-siegel">Back
+to basics: Siegel</a></li>
+<li><a href="#what-is-main-methodology"
+id="toc-what-is-main-methodology">What is main methodology?</a>
+<ul>
+<li><a href="#quick-recap-of-the-existing-technology"
+id="toc-quick-recap-of-the-existing-technology">Quick recap of the
+existing technology</a>
+<ul>
+<li><a href="#adding-more-symmetries-beyond-pm-1"
+id="toc-adding-more-symmetries-beyond-pm-1">Adding more symmetries
+beyond <span class="math inline">\(\pm 1\)</span></a></li>
+<li><a href="#doing-more-sophisticated-probability-theory"
+id="toc-doing-more-sophisticated-probability-theory">Doing more
+sophisticated probability theory</a></li>
+<li><a href="#gluing" id="toc-gluing">Gluing</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#the-new-bound" id="toc-the-new-bound">The new bound</a>
+<ul>
+<li><a href="#a-simplified-version" id="toc-a-simplified-version">A
+simplified version</a>
+<ul>
+<li><a href="#main-construction" id="toc-main-construction">Main
+construction</a></li>
+<li><a href="#random-lattices-with-g-invariance"
+id="toc-random-lattices-with-g-invariance">Random lattices with <span
+class="math inline">\(G\)</span>-invariance</a></li>
+<li><a href="#gluings" id="toc-gluings">Gluings</a></li>
+</ul></li>
+<li><a href="#but-why-does-this-work"
+id="toc-but-why-does-this-work">But why does this work?</a></li>
+</ul></li>
+<li><a href="#where-is-the-future" id="toc-where-is-the-future">Where is
+the future?</a>
+<ul>
+<li><a href="#explicit-lattices" id="toc-explicit-lattices">Explicit
+lattices</a></li>
+</ul></li>
+<li><a href="#bibliography" id="toc-bibliography">References</a></li>
+</ul>
+</nav>
+
+
+
+<p>Since the launch of ChatGPT Astra 6.3, many amazing results have been
+posted online (for example <span class="citation"
+data-cites="sK26 tL26 kL26">[<a href="#ref-sK26"
+role="doc-biblioref">Komi26</a>; <a href="#ref-tL26"
+role="doc-biblioref">Laar26</a>; <a href="#ref-kL26"
+role="doc-biblioref">Li26</a>]</span>) and one was particularly eye
+catching to me. The following AI-generated <span class="citation"
+data-cites="qG26">[<a href="#ref-qG26"
+role="doc-biblioref">Gu26</a>]</span> result by Qiyuan Gu improves upon
+a previous result <span class="citation" data-cites="GGS26">[<a
+href="#ref-GGS26" role="doc-biblioref">GaGrSi26</a>]</span> that I
+co-wrote about with Matthias Gröbner and Michael Simkin.</p>
+<h1 id="introduction">Introduction</h1>
+<p>The following is the new result</p>
+<div class="theorem">
+<p>There is a lattice <span class="math inline">\(\Lambda \subseteq
+\mathbb{R}^{n}\)</span> such that <span
+class="math inline">\(\mathrm{vol}(\mathbb{R}^{n}/\Lambda) = 1\)</span>
+and <span class="math display">\[\begin{equation}
+\frac{    \lambda_{1}(\Lambda)^{n} \pi^{\frac{n}{2}}}{\Gamma(n/2 + 1)}
+\geq n^{3 - o(1)} ,
+\end{equation}\]</span> where the <span
+class="math inline">\(o(1)\)</span> is with respect to <span
+class="math inline">\(n \rightarrow  \infty\)</span>. Here <span
+class="math inline">\(\lambda_{1}(\Lambda)\)</span> is the shortest
+vector of <span class="math inline">\(\Lambda\)</span> given by <span
+class="math display">\[\begin{equation}
+\lambda_{1}(\Lambda) = \min\{ \|x\|_{2} : x \in \Lambda \setminus
+\{0\}\}.
+\end{equation}\]</span></p>
+</div>
+<div class="remark">
+<p>The quantity <span
+class="math inline">\(\frac{    \lambda_{1}(\Lambda)^{n}
+\pi^{\frac{n}{2}}}{\Gamma(n/2 + 1)}\)</span> is the volume of a ball in
+<span class="math inline">\(n\)</span> dimensions of radius <span
+class="math inline">\(\lambda_{1}(\Lambda)\)</span>. This implies that
+for some lattice <span class="math inline">\(\Lambda\)</span>, the ball
+of this radius contains no non-zero lattice points.</p>
+</div>
+<p>This improves the result of <span class="citation"
+data-cites="GGS26">[<a href="#ref-GGS26"
+role="doc-biblioref">GaGrSi26</a>]</span> which proves the right side is
+<span class="math inline">\(\geq c n^{2} \log \log n\)</span> for some
+<span class="math inline">\(c&gt;0\)</span> not depending on <span
+class="math inline">\(n\)</span>.</p>
+<p>This bound is really about the sphere packing problem. See the figure
+below. The ensuing sphere packing bounds are stronger than any sphere
+packing bounds <span class="citation" data-cites="MMMS23">[<a
+href="#ref-MMMS23" role="doc-biblioref">CJMS23</a>]</span> and therefore
+they improve not just the lattice packing bounds, but also the best
+sphere packing bounds. It also disproves Klartag’s comment in <span
+class="citation" data-cites="K25">[<a href="#ref-K25"
+role="doc-biblioref">Klar26</a>]</span>, based on some discussion with
+Venkatesh, that <span class="math inline">\(\sim n^{2+o(1)}\)</span>
+should be the best possible lower bound.</p>
+<figure>
+<img src="images/half-scale-lattice-ball-packing.svg"
+alt="A lattice point free ball gives a packing by placing 1/2-scaled copies of the ball at each lattice point." />
+<figcaption aria-hidden="true">A lattice point free ball gives a packing
+by placing 1/2-scaled copies of the ball at each lattice
+point.</figcaption>
+</figure>
+<p>In the post on HexagonMath, the author acknowledges that this is
+primarily AI-generated work and that there is nearly no human
+understanding about how it works. So I thought I can try to share some
+of my human understanding on it via this blog post, having had similar
+recent preprints and having given many (<a
+href="../talks.html">many!</a>) talks on this.</p>
+<p><strong>AI-assistance:</strong> This blog post is mostly written by
+the author’s human fingers with AI working on some of the typesetting.
+The part about gluings contains some AI-generated text heavily edited to
+fit my narrative. Help from AI was also used to make language
+corrections, find citations and to ask questions to clear my
+understanding. AI also took my hand-drawn pictures and converted them
+into the rather nice illustrations below. LLM tools used for this were
+generously provided by the <a
+href="https://sair.foundation/open-math-model/">SAIR Foundation</a>.</p>
+<p><strong>Human assistance:</strong> This result was brought to my
+attention by <a href="https://students.washington.edu/letwin/">Brayden
+Letwin</a>. He’s a PhD studeint in UWash and is really fun to talk to
+regarding high-dimensional lattices.</p>
+<p><strong>Existential dread</strong>: Like all postdocs in this crazy
+post-AI world, I am browbeaten and perpetually stressed about finding a
+job. If you find this blog useful, and if you know of any faculty
+positions or senior postdoc positions where you think I would fit,
+please write to me! I’m a nice person, I promise.</p>
+<h1 id="back-to-basics-siegel">Back to basics: Siegel</h1>
+<p>Siegel’s famous paper <span class="citation" data-cites="S1945">[<a
+href="#ref-S1945"
+role="doc-biblioref"><strong>S1945?</strong></a>]</span> shows that</p>
+<div class="theorem">
+<p><strong>Siegel, 1945</strong></p>
+<p>For <span class="math inline">\(n \geq 2\)</span>, there is a lattice
+<span class="math inline">\(\Lambda \subseteq \mathbb{R}^{n}\)</span>
+such that <span
+class="math inline">\(\mathrm{vol}(\mathbb{R}^{n}/\Lambda) = 1\)</span>
+and <span class="math display">\[\begin{equation}
+\frac{    \lambda_{1}(\Lambda)^{n} \pi^{\frac{n}{2}}}{\Gamma(n/2 + 1)}
+\geq 2
+\end{equation}\]</span></p>
+</div>
+<p>The main input is the following formula, called Siegel’s mean value
+theorem. Start with a ``nice’’ function <span
+class="math inline">\(f:\mathbb{R}^{n} \rightarrow  \mathbb{R}\)</span>,
+such as the indicator function of some ball. Siegel then shows that
+<span class="math display">\[\begin{equation}
+  \mathbb{E} \left( \sum_{v \in \Lambda \setminus \{0\}} f(v) \right) =
+\int_{\mathbb{R}^{n}}^{}  f(v)\mathrm{d}v.
+\end{equation}\]</span> That means, in expectation a random lattice has
+as many points in an origin-centered ball <span
+class="math inline">\(B\)</span> as the volume of the ball <span
+class="math inline">\(V = \mathrm{vol}(B)\)</span>. Now imagine the ball
+has volume <span class="math inline">\(2- \varepsilon\)</span> for some
+<span class="math inline">\(\varepsilon&gt;0\)</span>. This implies that
+at least one lattice <span class="math inline">\(\Lambda\)</span> has
+<span class="math inline">\(\Lambda \cap B = \{0,v\}\)</span> for some
+non-zero point <span class="math inline">\(v\)</span>. But <span
+class="math inline">\(\pm 1\)</span> are two distinct points that should
+be inside <span class="math inline">\(\Lambda \cap B\)</span>. So <span
+class="math inline">\(&lt;2\)</span> points implies only <span
+class="math inline">\(1\)</span> point in <span
+class="math inline">\(\Lambda \cap B\)</span>, that is the point <span
+class="math inline">\(0\)</span>.</p>
+<p>This immediately gives Siegel’s 1945 bound.</p>
+<div class="remark">
+<p>But what is a random lattice? The homogeneous space <span
+class="math inline">\(\mathrm{SL}_{n}(\mathbb{R})/\mathrm{SL}_{n}(\mathbb{Z})\)</span>
+is a Lie group modulo a discrete subgroup, therefore it carries a Haar
+measure. Siegel knew that under this Haar measure, <span
+class="math inline">\(\mathrm{SL}_{n}(\mathbb{R})/\mathrm{SL}_{n}(\mathbb{Z})\)</span>
+has a total finite measure. Therefore, we can consider this space as a
+probability space. The random lattice is a random point in this space
+sampled with the Haar-probability measure.</p>
+</div>
+<h1 id="what-is-main-methodology">What is main methodology?</h1>
+<p>To go beyond Siegel, there are two directions that have been
+successful so far.</p>
+<h2 id="quick-recap-of-the-existing-technology">Quick recap of the
+existing technology</h2>
+<h3 id="adding-more-symmetries-beyond-pm-1">Adding more symmetries
+beyond <span class="math inline">\(\pm 1\)</span></h3>
+<p>In this direction, we consider a finite group <span
+class="math inline">\(G\)</span> acting on <span
+class="math inline">\(\mathbb{R}^{n}\)</span> via orthogonal
+transformations. Then we consider a nice average over the set of <span
+class="math inline">\(G\)</span>-invariant lattices in <span
+class="math inline">\(\mathrm{SL}_{n}(\mathbb{R})/\mathrm{SL}_{n}(\mathbb{Z})\)</span>.
+Often this space forms a nice homogeneous space with an action of a
+semisimple (or reductive) Lie group and we can talk about a random <span
+class="math inline">\(G\)</span>-invariant lattice. The set <span
+class="math inline">\(\Lambda \cap B\)</span> considered above then gets
+an action of <span class="math inline">\(G\)</span> and all the points
+come with their <span class="math inline">\(G\)</span>-orbits attached.
+This idea can be attributed to Venkatesh <span class="citation"
+data-cites="AV">[<a href="#ref-AV"
+role="doc-biblioref">Venk13</a>]</span>, and more generally a bit before
+that to Vance <span class="citation" data-cites="V11">[<a
+href="#ref-V11" role="doc-biblioref">Vanc11</a>]</span>.</p>
+<figure>
+<img src="images/special-lattices-symmetry.svg" style="width:40.0%"
+alt="The space of lattices with additional algebraic symmetries form a subvariety inside the space \mathrm{SL}_{n}(\mathbb{R})/\mathrm{SL}_{n}(\mathbb{Z}) of all lattices, like how these blue points form a subset of the bounded space" />
+<figcaption aria-hidden="true">The space of lattices with additional
+algebraic symmetries form a subvariety inside the space <span
+class="math inline">\(\mathrm{SL}_{n}(\mathbb{R})/\mathrm{SL}_{n}(\mathbb{Z})\)</span>
+of all lattices, like how these blue points form a subset of the bounded
+space</figcaption>
+</figure>
+<h3 id="doing-more-sophisticated-probability-theory">Doing more
+sophisticated probability theory</h3>
+<p>This second idea is has recently seen a breakthrough by Klartag <span
+class="citation" data-cites="K25">[<a href="#ref-K25"
+role="doc-biblioref">Klar26</a>]</span>. The idea of Klartag was to use
+a stochastically evolving ellipsoid instead of a fixed ball. That is,
+imagine that the empty ball in the above Siegel’s argument, instead of
+chosen fixed, is also evolving in some stochastic way avoiding lattice
+all points but inflating while keeping the lattice points on the
+boundary. Here’s a picture:</p>
+<figure>
+<img src="images/stochastic-ellipsoid-research-proposal.svg"
+alt="A schematic of Klartag’s stochastically evolving lattice-free ellipsoid. The ellipsoid deforms while retaining contacts with lattice points." />
+<figcaption aria-hidden="true">A schematic of Klartag’s stochastically
+evolving lattice-free ellipsoid. The ellipsoid deforms while retaining
+contacts with lattice points.</figcaption>
+</figure>
+<h3 id="gluing">Gluing</h3>
+<p>This idea was discovered by AI which we wrote about in <span
+class="citation" data-cites="GGS26">[<a href="#ref-GGS26"
+role="doc-biblioref">GaGrSi26</a>]</span>. Michael Simkin relentlessly
+prompted ChatGPT Astra 6.0 for some time to squeeze this out. I wrote
+about this incident <a href="2026-10-18.html">here</a>.</p>
+<p>Gluing of lattices is a concept introduced in Conway-Sloane <span
+class="citation" data-cites="CS">[<a href="#ref-CS"
+role="doc-biblioref">CoSl13</a>]</span>. Given two lattices <span
+class="math inline">\(\Lambda_{1} \subseteq
+\mathbb{R}^{n_{1}},\Lambda_{2} \subseteq \mathbb{R}^{n_{2}}\)</span>, a
+gluing is a lattice in <span
+class="math inline">\(\mathbb{R}^{n_{1}+n_{2}}\)</span> created as a
+finite index sublattice <span class="math inline">\(\Lambda \subseteq
+\Lambda_{1} \oplus \Lambda_{2}\)</span> such that it projects
+surjectively on <span class="math inline">\(\Lambda_{1}\)</span> and
+<span class="math inline">\(\Lambda_{2}\)</span>. In both <span
+class="citation" data-cites="GGS26">[<a href="#ref-GGS26"
+role="doc-biblioref">GaGrSi26</a>]</span> and in <span class="citation"
+data-cites="qG26">[<a href="#ref-qG26"
+role="doc-biblioref">Gu26</a>]</span>, this idea is central. It might be
+that gluings are the main strengths of AI-generated sphere packings.
+Indeed, the same idea also appeared in my HexagonMath contribution <span
+class="citation" data-cites="G26b">[<a href="#ref-G26b"
+role="doc-biblioref">Garg26</a>]</span>.</p>
+<p>Language models seem to be really good at finding these amazing
+gluing parameters to get better and better asymptotic results. For now,
+I have not been able to find a unifying theme in the combinatorial
+gymnastics of the gluing parameters. To understand why gluing helps at
+all, please look at the toy model we write in the introduction of <span
+class="citation" data-cites="GGS26">[<a href="#ref-GGS26"
+role="doc-biblioref">GaGrSi26</a>]</span>.</p>
+<figure>
+<img src="images/checkerboard-gluing.svg" style="width:60.0%"
+alt="The checkerboard sublattice hightlighter here is a gluing of \mathbb{Z} and \mathbb{Z}." />
+<figcaption aria-hidden="true">The checkerboard sublattice hightlighter
+here is a gluing of <span class="math inline">\(\mathbb{Z}\)</span> and
+<span class="math inline">\(\mathbb{Z}\)</span>.</figcaption>
+</figure>
+<h1 id="the-new-bound">The new bound</h1>
+<p>Does the new bound <span class="citation" data-cites="qD26">[<a
+href="#ref-qD26" role="doc-biblioref"><strong>qD26?</strong></a>]</span>
+introduce any new ideas? In my view, it is just squeezing out more juice
+from the above three ideas, albeit with greater firepower. It mainly
+expands on the symmetry and the gluings. The stochastically evolving
+ellispoids are rehashed as heat equations.</p>
+<p>However there are still some nice things to dig in. For example, this
+is the first time I saw the symmetry argument being played out with
+non-cyclic groups in a SOTA lower bound. I will have to get a bit
+technical to explain this, but this part is really aimed for
+experts.</p>
+<h2 id="a-simplified-version">A simplified version</h2>
+<p>Here is a baby version that I tried to put together by chatting with
+various AI models. This version is enough to prove for some <span
+class="math inline">\(\varepsilon&gt;0\)</span> the following bound:
+<span class="math display">\[\begin{equation}
+\frac{    \lambda_{1}(\Lambda)^{n} \pi^{\frac{n}{2}}}{\Gamma(n/2 + 1)}
+\geq n^{2 + \varepsilon} , \text{ for some unit covolume lattice }
+\Lambda \subseteq \mathbb{R}^{n}.
+\end{equation}\]</span> The requirement of unit covolume is only a
+matter of normalization. We might be a bit loose about this detail
+because we can normalize at any convenient point.</p>
+<h3 id="main-construction">Main construction</h3>
+<p>Here’s the idea.</p>
+<ul>
+<li>Take four odd primes <span
+class="math inline">\(S=\{p_{1},p_{2},p_{3},p_{4}\}\)</span>.</li>
+<li>Put <span
+class="math inline">\(A_{j}=\mathbb{F}_{p_{j}}^{k}\)</span> and <span
+class="math inline">\(G=A_{1}\times A_{2}\times A_{3}\times
+A_{4}\)</span>.</li>
+<li>Let <span class="math inline">\(\mathbb{Q}[A_{j}]\)</span> denote
+the group algebra of <span class="math inline">\(A_{j}\)</span>, viewed
+as <span class="math inline">\(\mathbb{Q}\)</span>-valued functions on
+<span class="math inline">\(A_{j}\)</span>, and put <span
+class="math display">\[
+D_{j}=\left\{f:A_{j}\to\mathbb{Q}\ \middle|\ \sum_{a\in
+A_{j}}f(a)=0\right\}.
+\]</span></li>
+<li>Thus <span class="math inline">\(\mathbb{Q}[A_{j}]=\mathbf{1}\oplus
+D_{j}\)</span>, and expanding the tensor product gives <span
+class="math display">\[
+\mathbb{Q}[G]=\bigotimes_{j=1}^{4}(\mathbf{1}\oplus D_{j})
+=\bigoplus_{I\subseteq\{1,2,3,4\}}B_{I},
+\qquad
+B_{I}=\bigotimes_{j\notin I}D_{j}.
+\]</span></li>
+<li>Now define <span class="math display">\[
+V_{0}=\bigoplus_{I\subseteq\{1,2,3,4\}}B_{I}^{\oplus u_{I}},
+\qquad
+V=V_{0}^{\oplus r}.
+\]</span> Taking all <span class="math inline">\(u_{I}=1\)</span> gives
+the regular representation of <span class="math inline">\(G\)</span>.
+Increasing <span class="math inline">\(u_{I}\)</span> for larger <span
+class="math inline">\(I\)</span> creates unequal blocks. Note that <span
+class="math inline">\(B_{\{1,2,3,4\}}\cong\mathbb{Q}\)</span>.</li>
+<li>Take <span class="math inline">\(r\)</span> to be an integer that we
+shall call the rank.</li>
+<li>Finally, define <span class="math inline">\(V = V_{0}^{\oplus
+r}\)</span>.</li>
+</ul>
+<div class="remark">
+<p>Note that the <span class="math inline">\(B_{I}\)</span> are not
+necessarily the <span
+class="math inline">\(\mathbb{Q}[G]\)</span>-irreps.</p>
+</div>
+<h3 id="random-lattices-with-g-invariance">Random lattices with <span
+class="math inline">\(G\)</span>-invariance</h3>
+<p>This already gives us a hint on what the symmetric lattices must be.
+We are going to be looking at a random collection of <span
+class="math inline">\(G\)</span>-invariant lattices in <span
+class="math inline">\(V \otimes_{\mathbb{Q}} \mathbb{R}\)</span>. This
+will be a homogeneous subspace inside <span
+class="math inline">\(\mathrm{SL}_{n}(\mathbb{R})/\mathrm{SL}_{n}(\mathbb{Z})\)</span>.
+The fun part is that we can exactly pin down the algebraic structures of
+this homogeneous space.</p>
+<p>To do this, let <span
+class="math inline">\(\mathcal{G}^{(1)}(\mathbb{Q}) \subseteq
+\mathrm{End}_{\mathbb{Q}[G]} V\)</span> be the reductive algebraic <span
+class="math inline">\(\mathbb{Q}\)</span>-group of invertible <span
+class="math inline">\(G\)</span>-linear <span
+class="math inline">\(\mathbb{Q}\)</span>-endomorphisms of <span
+class="math inline">\(V\)</span> and let <span
+class="math inline">\(\mathcal{G}  \subseteq \mathcal{G}^{(1)}\)</span>
+be the largest semisimple subgroup of this group.</p>
+<p>For a fixed <span class="math inline">\(\mathbb{Z}\)</span>-lattice
+<span class="math inline">\(\Lambda\subseteq V\)</span> of maximal rank,
+set <span class="math display">\[
+\Gamma=\{g\in\mathcal{G}(\mathbb{R}):g\Lambda=\Lambda\}.
+\]</span> Assume <span class="math inline">\(r \geq 2\)</span>. Then
+<span class="math inline">\(\Gamma\)</span> is a discrete subgroup of
+<span class="math inline">\(\mathcal{G}(\mathbb{R})\)</span> and <span
+class="math inline">\(\mathcal{G}(\mathbb{R})/\Gamma\)</span> has finite
+volume by the theorem of Borel–Harish–Chandra (c.f.@G23). We may
+normalize the Haar measure on <span
+class="math inline">\(\mathcal{G}(\mathbb{R})/\Gamma\)</span> to a
+Haar-probability measure. With all this setup, we can talk about a
+random <span class="math inline">\(G\)</span>-invariant lattice.</p>
+<div class="theorem">
+<p><strong>(Mean value theorem)</strong></p>
+<p>For each set <span class="math inline">\(S\)</span> of <span
+class="math inline">\(\mathbb{Q}[G]\)</span>-irreducible representations
+of <span class="math inline">\(V_{0}\)</span>, write <span
+class="math inline">\(V_S=\bigoplus_{W\in S}W \subseteq V\)</span>. Let
+<span class="math inline">\(f\)</span> be a “nice” test function. Then,
+the following is true for a random <span
+class="math inline">\(G\)</span>-invariant lattice: <span
+class="math display">\[
+\mathbb{E}
+\Big[ \sum_{\substack{v\in \Lambda\\ \operatorname{supp}(v)=S}}
+f(v) \Big]
+=
+\frac{1}{\operatorname{covol}(\Lambda\cap V_S)}
+\int_{V_S}f(v)\,dv .
+\]</span> Here, <span class="math inline">\(\mathrm{supp}(v) = \{W \in S
+\mid \pi_{W}(v) \neq 0\}\)</span>.</p>
+</div>
+<div class="corollary">
+<p>In particular what this means is <span
+class="math display">\[\begin{equation}
+\mathbb{E}
+\Big[ \sum_{\substack{v\in \Lambda \setminus \{0\} }}
+f(v) \Big]
+=
+\sum_{ \emptyset \neq S \subseteq S_{0}}^{}
+\frac{1}{\operatorname{covol}(\Lambda\cap V_S)}
+\int_{V_S}f(v)\,dv , \qquad (**)
+\end{equation}\]</span> where <span class="math inline">\(S_{0}\)</span>
+is the set of all <span
+class="math inline">\(\mathbb{Q}[G]\)</span>-irreps of <span
+class="math inline">\(V_{0}\)</span>.</p>
+</div>
+<h3 id="gluings">Gluings</h3>
+<p>In the mean value theorem above, we need to set <span
+class="math inline">\(\Lambda\)</span> so that all the terms of <span
+class="math inline">\((**)\)</span> except the full-support term are
+negligible. That is how we then use the same idea as Siegel (c.f. <span
+class="citation" data-cites="GGS26">[<a href="#ref-GGS26"
+role="doc-biblioref">GaGrSi26</a>]</span>).</p>
+<p>The exact details of the gluings are more or less similar to <span
+class="citation" data-cites="GGS26">[<a href="#ref-GGS26"
+role="doc-biblioref">GaGrSi26</a>]</span>. The point is that you can
+construct a <span class="math inline">\(\Lambda\)</span> in the
+asymptotic limit of <span class="math inline">\(\dim_{\mathbb{Q}} V \to
+\infty\)</span> we get <span class="math display">\[
+\mathbb{E}
+\Big[ \sum_{\substack{v\in \Lambda \setminus \{0\} }}
+f(v) \Big]
+= (1 + o(1))
+\]</span></p>
+<h2 id="but-why-does-this-work">But why does this work?</h2>
+<p>As a human working on this set of ideas for a while, the most
+convincing thing to check is the following.</p>
+<ol type="1">
+<li>What is the size of the group <span class="math inline">\(G\)</span>
+and the size of a typical <span class="math inline">\(G\)</span>-orbit
+in <span class="math inline">\(V\)</span>? Call the latter <span
+class="math inline">\(M\)</span>.</li>
+<li>What is the dimension <span class="math inline">\(\dim_{\mathbb{Q}}
+V\)</span>? This is the dimension <span
+class="math inline">\(d\)</span>.</li>
+<li>What is the dimension of the space of <span
+class="math inline">\(G\)</span>-invariant real quadratic forms on <span
+class="math inline">\(V \otimes \mathbb{R}\)</span>? Call the latter
+<span class="math inline">\(q\)</span>.</li>
+</ol>
+<p>Then if the whole argument works out, we typically end up with a
+result a lower bound of size <span class="math inline">\(\gg Mq\)</span>
+in dimension <span class="math inline">\(d\)</span>.</p>
+<p>First, <span
+class="math inline">\(|G|=\prod_{j=1}^{4}p_{j}^{k}\)</span>, and
+full-support orbits have this same size. So <span
+class="math inline">\(M = |G|\)</span>, up to a factor of 2,
+perhaps.</p>
+<p>Next, recall the multiplicities <span
+class="math inline">\(u_{I}\)</span> introduced above). Then <span
+class="math display">\[
+\dim_{\mathbb{Q}}V_{0}
+=\sum_{I\subseteq\{1,2,3,4\}}u_{I}\prod_{j\notin I}(p_{j}^{k}-1).
+\]</span> We set <span class="math inline">\(p = p_{1} \simeq p_{2}
+\simeq p_{3} \simeq p_{4} \gg 1\)</span>. This gives <span
+class="math display">\[
+\dim_{\mathbb{Q}}V_{0}
+\simeq \sum_{I\subseteq\{1,2,3,4\}}u_{I} p^{(4-|I|)k}
+\]</span> The dominant block is when <span
+class="math inline">\(|I|\)</span> is empty, we get <span
+class="math display">\[
+d=\dim_{\mathbb{R}}(V_{0}\otimes\mathbb{R})
+\asymp p^{4k} u_{\emptyset}.
+\]</span> We set <span class="math inline">\(u_{\emptyset} \simeq
+p^{k}\)</span> (for some reason I don’t understand?) and get that the
+dimension of <span class="math inline">\(V_{0}\)</span> is <span
+class="math inline">\(\simeq p^{5k}\)</span>. Finally <span
+class="math inline">\(\dim V \simeq r p^{5k}\)</span>. We typically have
+the rank <span class="math inline">\(r\)</span> to be polylogarithmic in
+<span class="math inline">\(\dim_{\mathbb{Q}} V_{0}\)</span>. It exists
+only to make the stochastic method be smooth. So actually <span
+class="math inline">\(\dim V \simeq p^{5k}\)</span> and the <span
+class="math inline">\(r\)</span> factor does not play any role here.</p>
+<p>This sets <span class="math inline">\(d \simeq p^{5k}\)</span>.</p>
+<p>Finally, let’s count the invariant symmetric quadratic forms. The
+group <span class="math inline">\(G\)</span> is easy enough for us to
+understand its representation theory completely. After breaking <span
+class="math inline">\(V \otimes \mathbb{R}\)</span> into <span
+class="math inline">\(\mathbb{R}[G]\)</span>-irreps, we can do some
+combinatorics to compute <span class="math inline">\(q\)</span> (or ask
+an AI agent to compute) and get <span
+class="math display">\[\begin{equation}
+q=
+\frac{r u_{\{1,2,3,4\}}\left(r u_{\{1,2,3,4\}}+1\right)}{2}
+-1
++\frac{r^{2}}{2}
+\sum_{\substack{I\subseteq\{1,2,3,4\}\\ I\ne\{1,2,3,4\}}}
+u_{I}^{2}
+\prod_{j\notin I}\left(p_{j}^{k}-1\right).
+\end{equation}\]</span> The point here is that the term dominating is
+the one with <span class="math inline">\(u_{\emptyset}\)</span> instead
+of <span class="math inline">\(u_{\{1,2,3,4\}}\)</span>. For this, <span
+class="math inline">\(u_{\{1,2,3,4\}}\)</span> can be chosen <span
+class="math inline">\(p^{(4+\epsilon)k}\)</span> for some <span
+class="math inline">\(\epsilon&gt;0\)</span> is sufficient. With this
+choice, we get <span class="math inline">\(q \simeq p^{(8+2
+\varepsilon)k}.\)</span></p>
+<p>When we work out the packing bound, this tells us that in dimensions
+<span class="math inline">\(d\simeq p^{5k}\)</span>, the lower bound is
+<span class="math inline">\(Mq \simeq p^{4k}\cdot p^{(8+2\varepsilon)} =
+p^{(12+2\varepsilon)k} \simeq d^{2.4+ 2\varepsilon}\)</span>. So if the
+stochastic ellipsoid method can be made to work, this is the right setup
+to push it through.</p>
+<h1 id="where-is-the-future">Where is the future?</h1>
+<p>Obviously, we humans are greedy and we want to see spheres being
+packed with more and more density. There is no reason to stop here. The
+upper bounds are still exponential in dimensions and nobody knows for
+now where the upper bounds and lower bounds would meet.</p>
+<p>The main takeaway here if anything is that the current methods were
+not milked to their full capacity. So I am glad to see that there was
+something more to say.</p>
+<h2 id="explicit-lattices">Explicit lattices</h2>
+<p>Honestly, I think all methods that use Siegel mean value theorem or
+some other averaging ideas (mean value in subvarieties, Construction A,
+Hecke points, etc.) in an essential way will not go past polynomial
+lower bounds in dimension. I would want to see a lower bound of the
+order of Minkowski-Hlawka without using any mean-value theorems over any
+collection of lattices.</p>
+<p>I attempted to do this in <span class="citation"
+data-cites="G26b">[<a href="#ref-G26b"
+role="doc-biblioref">Garg26</a>]</span> using gluing record lattices to
+create better lattices. It improved on the best known explicit lattice
+constructions coming from class field theory, but over it did not quite
+reach Minkowski-Hlawka level of packing. I no longer use ChatGPT (saving
+my money for food and mental health) so it would be nice if someone can
+try to push this further with newer models.</p>
+<p>So this is all for now. Have a nice holiday season!</p>
+<h1 class="unnumbered" id="bibliography">References</h1>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="1"
+role="list">
+<div id="ref-MMMS23" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[CJMS23] </div><div
+class="csl-right-inline">M. Campos, M. Jenssen, M. Michelen, &amp; J.
+Sahasrabudhe. A new lower bound for sphere packing. <em>arXiv preprint
+arXiv:2312.10026</em> (2023).</div>
+</div>
+<div id="ref-CS" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[CoSl13] </div><div
+class="csl-right-inline">J. Conway &amp; N. J. Sloane. <em><a
+href="https://books.google.ch/books?id=5-UlBQAAQBAJ">Sphere packings,
+lattices and groups</a></em> (Springer New York, 2013).</div>
+</div>
+<div id="ref-G26b" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[Garg26] </div><div
+class="csl-right-inline">N. Gargava. <a
+href="https://hexagonmath.org/2611.01075v1">Explicit lattice
+packings</a>. <em>Hexagon preprint 2611.01075v1</em> (2026).</div>
+</div>
+<div id="ref-GGS26" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[GaGrSi26] </div><div
+class="csl-right-inline">N. Gargava, M. Gröbner, &amp; M. Simkin. <a
+href="https://arxiv.org/abs/2610.12619">A cyclotomic gluing construction
+for lattice sphere packings</a>. <em>arXiv:2610.12619</em> (2026).</div>
+</div>
+<div id="ref-qG26" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[Gu26] </div><div
+class="csl-right-inline">Q. Gu. <a
+href="https://hexagonmath.org/2612.02192v2">Lattice sphere packings in
+high dimensions: A lower bound of <span
+class="math inline">\(d^{3-o(1)}2^{-d}\)</span></a>. <em>Hexagon
+preprint 2612.02192v2</em> (2026).</div>
+</div>
+<div id="ref-K25" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[Klar26] </div><div
+class="csl-right-inline">B. Klartag. Lattice packing of spheres in high
+dimensions using a stochastically evolving ellipsoid. <em>Inventiones
+mathematicae</em> <strong>244</strong> (2026) 1251–1279.
+https://doi.org/<a
+href="https://doi.org/10.1007/s00222-026-01412-w">10.1007/s00222-026-01412-w</a>.</div>
+</div>
+<div id="ref-sK26" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[Komi26] </div><div
+class="csl-right-inline">S. Kominers. <a
+href="https://hexagonmath.org/2612.01474v2">Lattice kissing numbers and
+lattice packing density</a>. <em>Hexagon preprint 2612.01474v2</em>
+(2026).</div>
+</div>
+<div id="ref-tL26" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[Laar26] </div><div
+class="csl-right-inline">T. Laarhoven. <a
+href="https://hexagonmath.org/2612.01886">The shapira-weiss conjecture
+holds for all dimensions <span class="math inline">\(n \leq
+10^5\)</span></a>. <em>Hexagon preprint 2612.01886</em> (2026).</div>
+</div>
+<div id="ref-kL26" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[Li26] </div><div
+class="csl-right-inline">K. Li. <a
+href="https://hexagonmath.org/2612.02146v1">The sphere packing problem
+in dimension 4</a>. <em>Hexagon preprint 2612.02146v1</em> (2026).</div>
+</div>
+<div id="ref-V11" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[Vanc11] </div><div
+class="csl-right-inline">S. Vance. Improved sphere packing lower bounds
+from <span>H</span>urwitz lattices. <em>Advances in Mathematics</em>
+<strong>227</strong> (2011) 2144–2156. https://doi.org/<a
+href="https://doi.org/10.1016/j.aim.2011.04.016">10.1016/j.aim.2011.04.016</a>.</div>
+</div>
+<div id="ref-AV" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[Venk13] </div><div
+class="csl-right-inline">A. Venkatesh. A note on sphere packings in high
+dimension. <em><span>International Mathematics Research
+Notices</span></em> <strong>2013</strong> (2013) 1628–1642.
+https://doi.org/<a
+href="https://doi.org/10.1093/imrn/rns096">10.1093/imrn/rns096</a>.</div>
+</div>
+</div>
+<section class="diary-comments" aria-labelledby="diary-comments-heading">
+  <h2 id="diary-comments-heading">Comments</h2>
+  <script src="https://utteranc.es/client.js"
+          repo="nihargargava/nihargargava.github.io"
+          issue-term="pathname"
+          theme="github-dark"
+          crossorigin="anonymous"
+          async>
+  </script>
+  <noscript>
+    <p>Enable JavaScript to read and add comments through GitHub Issues.</p>
+  </noscript>
+</section>
+<hr />
+	<small>	<p class="date">This page was updated on December 19, 2026.<br>
+		<a href="../index.html">Main Page</a> </p>
+      </small>
+</body>
+</html>
