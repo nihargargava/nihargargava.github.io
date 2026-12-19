@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 700" role="img" aria-labelledby="title desc">
+<title id="title">From a lattice-point-free ball to a sphere packing</title>
+<desc id="desc">A set of lattice points with an empty ball centred at one lattice point is transformed into a packing of half-scale balls around every lattice point.</desc>
+<style>
+  .point { fill: #1839c7; }
+  .ball { fill: none; stroke: #c83434; stroke-width: 7; }
+  .arrow { fill: none; stroke: #8a8a8a; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+  @media (prefers-color-scheme: dark) {
+    .point { fill: #88aaff; }
+    .ball { stroke: #ff8080; }
+    .arrow { stroke: #c8c8c8; }
+  }
+</style>
+<circle cx="118.0" cy="360.0" r="10" class="point"/><circle cx="151.0" cy="417.2" r="10" class="point"/><circle cx="184.0" cy="474.3" r="10" class="point"/><circle cx="151.0" cy="302.8" r="10" class="point"/><circle cx="184.0" cy="360.0" r="10" class="point"/><circle cx="217.0" cy="417.2" r="10" class="point"/><circle cx="250.0" cy="474.3" r="10" class="point"/><circle cx="184.0" cy="245.7" r="10" class="point"/><circle cx="217.0" cy="302.8" r="10" class="point"/><circle cx="250.0" cy="360.0" r="10" class="point"/><circle cx="283.0" cy="417.2" r="10" class="point"/><circle cx="316.0" cy="474.3" r="10" class="point"/><circle cx="250.0" cy="245.7" r="10" class="point"/><circle cx="283.0" cy="302.8" r="10" class="point"/><circle cx="316.0" cy="360.0" r="10" class="point"/><circle cx="349.0" cy="417.2" r="10" class="point"/><circle cx="316.0" cy="245.7" r="10" class="point"/><circle cx="349.0" cy="302.8" r="10" class="point"/><circle cx="382.0" cy="360.0" r="10" class="point"/>
+<circle cx="250" cy="360" r="33" class="ball"/>
+<path class="arrow" d="M500 365 C600 365 650 400 730 408 M680 365 L735 409 L670 425"/>
+<circle cx="798.0" cy="360.0" r="33" class="ball"/><circle cx="831.0" cy="417.2" r="33" class="ball"/><circle cx="864.0" cy="474.3" r="33" class="ball"/><circle cx="831.0" cy="302.8" r="33" class="ball"/><circle cx="864.0" cy="360.0" r="33" class="ball"/><circle cx="897.0" cy="417.2" r="33" class="ball"/><circle cx="930.0" cy="474.3" r="33" class="ball"/><circle cx="864.0" cy="245.7" r="33" class="ball"/><circle cx="897.0" cy="302.8" r="33" class="ball"/><circle cx="930.0" cy="360.0" r="33" class="ball"/><circle cx="963.0" cy="417.2" r="33" class="ball"/><circle cx="996.0" cy="474.3" r="33" class="ball"/><circle cx="930.0" cy="245.7" r="33" class="ball"/><circle cx="963.0" cy="302.8" r="33" class="ball"/><circle cx="996.0" cy="360.0" r="33" class="ball"/><circle cx="1029.0" cy="417.2" r="33" class="ball"/><circle cx="996.0" cy="245.7" r="33" class="ball"/><circle cx="1029.0" cy="302.8" r="33" class="ball"/><circle cx="1062.0" cy="360.0" r="33" class="ball"/>
+<circle cx="798.0" cy="360.0" r="10" class="point"/><circle cx="831.0" cy="417.2" r="10" class="point"/><circle cx="864.0" cy="474.3" r="10" class="point"/><circle cx="831.0" cy="302.8" r="10" class="point"/><circle cx="864.0" cy="360.0" r="10" class="point"/><circle cx="897.0" cy="417.2" r="10" class="point"/><circle cx="930.0" cy="474.3" r="10" class="point"/><circle cx="864.0" cy="245.7" r="10" class="point"/><circle cx="897.0" cy="302.8" r="10" class="point"/><circle cx="930.0" cy="360.0" r="10" class="point"/><circle cx="963.0" cy="417.2" r="10" class="point"/><circle cx="996.0" cy="474.3" r="10" class="point"/><circle cx="930.0" cy="245.7" r="10" class="point"/><circle cx="963.0" cy="302.8" r="10" class="point"/><circle cx="996.0" cy="360.0" r="10" class="point"/><circle cx="1029.0" cy="417.2" r="10" class="point"/><circle cx="996.0" cy="245.7" r="10" class="point"/><circle cx="1029.0" cy="302.8" r="10" class="point"/><circle cx="1062.0" cy="360.0" r="10" class="point"/>
+</svg>

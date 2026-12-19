@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="108 86 810 616" role="img" aria-labelledby="title desc">
+<title id="title">Special lattices with additional symmetries</title>
+<desc id="desc">A schematic inclusion of the space of lattices with additional algebraic symmetries inside the space of all unimodular lattices.</desc>
+<style>
+  .ink { fill: none; stroke: #171717; }
+  .accent { fill: none; stroke: #2457d6; }
+  @media (prefers-color-scheme: dark) {
+    .ink { stroke: #f0f0f0; }
+    .accent { stroke: #7daaff; }
+  }
+</style>
+<path class="ink" d="M175 510 C120 454 150 356 250 306 C310 244 378 142 490 120 C600 98 690 166 758 224 C842 250 906 344 862 430 C824 506 740 552 656 606 C570 668 474 690 382 652 C294 616 222 574 175 510 Z" stroke-width="11" stroke-linejoin="round"/>
+<g class="accent" stroke-width="9" stroke-linecap="round">
+  <path d="M335 594 C354 492 448 400 476 300 C493 240 490 180 480 126"/>
+  <path d="M598 628 C604 512 678 432 712 326 C730 258 712 210 690 178"/>
+</g>
+</svg>
